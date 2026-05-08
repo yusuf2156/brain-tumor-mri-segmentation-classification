@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Secrets
+kaggle.json
+*.env
+.env
+
+# Dataset and generated arrays
+*.nii
+*.nii.gz
+*.npz
+processed_slices/
+brats2021/
+brats2021_extracted/
+
+# Model checkpoints and large training artifacts
+*.pth
+*.pt
+*.ckpt
+checkpoint_latest.pth
+best_unet_model.pth
+best_resnet_tumor_classifier.pth
+
+# Logs
+*.log
+runs/
+wandb/
