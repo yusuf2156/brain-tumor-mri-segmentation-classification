@@ -4,6 +4,32 @@ This repository contains the final materials for a CS 464 machine learning proje
 
 The project builds an end-to-end educational/research pipeline around the BraTS 2021 Task 1 dataset. The workflow includes MRI preprocessing, patient-level train/validation/test splitting, 2D U-Net based tumor subregion segmentation, tumor patch extraction, and classification experiments using a modified ResNet-18 model and a Random Forest baseline.
 
+## Visual Overview
+
+### Preprocessed MRI Modalities
+
+The model uses four MRI modalities, stacked as channels, together with the expert segmentation mask.
+
+![Preprocessed multimodal MRI sample](assets/preprocessed_mri_modalities.png)
+
+### U-Net Segmentation Predictions
+
+The segmentation stage compares FLAIR input slices, ground-truth masks, and predicted masks.
+
+![U-Net segmentation predictions](assets/unet_segmentation_predictions.png)
+
+### Tumor Patch Extraction
+
+Predicted tumor masks are used to crop and resize tumor-centered regions for downstream classification.
+
+![Tumor extraction pipeline](assets/tumor_extraction_pipeline.png)
+
+### ResNet-18 Classification Evaluation
+
+The modified ResNet-18 classifier is evaluated with count-based and normalized confusion matrices.
+
+![ResNet confusion matrix](assets/resnet_confusion_matrix.png)
+
 ## Project Pipeline
 
 1. Load BraTS 2021 MRI volumes in NIfTI format.
@@ -20,6 +46,11 @@ The project builds an end-to-end educational/research pipeline around the BraTS 
 ```text
 notebooks/
   final_pipeline.ipynb
+assets/
+  preprocessed_mri_modalities.png
+  unet_segmentation_predictions.png
+  tumor_extraction_pipeline.png
+  resnet_confusion_matrix.png
 report/
   Brain_Tumor_Final_Report.pdf
 presentation/
@@ -55,4 +86,3 @@ Project team members:
 - Tuna Pulak
 - Burak Kagan Gur
 - Yiğit Eyi
-
